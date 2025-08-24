@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      function Input({name , setName}){
+        function updateName(event){
+          let inputValue = event.target.value;
+          setName(inputValue);
+        }
+        function resetFun(){
+          setName('');
+        }
+        function exampleFun(){
+          setName('Yasir');
+        }
+        return (
+          <>
+            <input 
+            placeholder="Enter your name"
+            onChange={updateName}
+            value={name}
+            />
+            <button
+            onClick={resetFun}
+            >Reset</button>
+            <button
+            onClick={exampleFun}
+            >Example</button>
+          </>
+        );
+      }
+
+      function Name({name}){
+        return <p>{'Hello ' + name}</p>
+      }
+
+      function App(){
+        const [name , setName] = React.useState('');
+        return (
+          <>
+            <Input name={name} setName={setName} />
+            <Name name={name} />
+          </>
+        );
+      }
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
